@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RS MET Arcade</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 70% 0%, #281a15, transparent 58%), #0e0e11;
+        color: #faf8f6;
+        font: 16px system-ui;
+        min-height: 100vh;
+      }
+      header {
+        border-bottom: 1px solid #ffffff16;
+        background: #101012;
+      }
+      nav,
+      main {
+        width: min(1060px, 92%);
+        margin: auto;
+      }
+      nav,
+      aside,
+      .row,
+      footer,
+      button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      nav {
+        height: 74px;
+        font-weight: 950;
+        letter-spacing: 1px;
+        font-size: 21px;
+      }
+      b,
+      em {
+        color: #ff863c;
+      }
+      nav svg {
+        width: 37px;
+        fill: #ff802e;
+      }
+      nav button,
+      footer button {
+        margin-left: auto;
+        background: none;
+        color: #ccc;
+        border: 1px solid #ffffff25;
+        font-size: 14px;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 54px);
+        letter-spacing: -0.05em;
+        margin: 5vh 0 24px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #414145;
+        background: #222227;
+        padding: 12px 16px;
+        border-radius: 12px;
+        min-height: 46px;
+        cursor: pointer;
+        font-weight: 650;
+      }
+      button:hover,
+      select:hover {
+        border-color: #ff9348;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      .card {
+        position: relative;
+        display: block;
+        padding: 0;
+        overflow: hidden;
+        text-align: left;
+        background: #1a1a1e;
+        border-radius: 21px;
+      }
+      .card[aria-pressed="true"] {
+        border-color: #ff8332;
+        box-shadow: 0 0 0 2px #ff8332;
+      }
+      img {
+        width: 100%;
+        display: block;
+      }
+      strong {
+        font-size: clamp(20px, 3vw, 27px);
+        letter-spacing: -0.035em;
+      }
+      .row {
+        padding: 18px 22px;
+        justify-content: space-between;
+      }
+      small,
+      footer,
+      label {
+        font-size: 14px;
+        color: #b9b8c2;
+        font-weight: 500;
+      }
+      i {
+        position: absolute;
+        top: 15px;
+        left: 16px;
+        border-radius: 7px;
+        background: #100e18cb;
+        padding: 6px 10px;
+        font: 700 11px monospace;
+        letter-spacing: 1.4px;
+      }
+      .card:after {
+        content: "";
+        position: absolute;
+        top: 15px;
+        right: 16px;
+        width: 25px;
+        height: 25px;
+        border: 2px solid #ffffff77;
+        border-radius: 50%;
+        background: #0005;
+        text-align: center;
+      }
+      .card[aria-pressed="true"]:after {
+        content: "✓";
+        color: black;
+        background: #ff852f;
+        border-color: #ff852f;
+        font-weight: 900;
+      }
+      aside {
+        background: #19191d;
+        border: 1px solid #333337;
+        padding: 24px;
+        border-radius: 20px;
+        margin: 26px 0;
+        align-items: end;
+        gap: 20px;
+      }
+      label {
+        flex: 1;
+        min-width: 0;
+      }
+      select,
+      input {
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+        color: white;
+        font-size: 16px;
+        height: 52px;
+      }
+      .go {
+        background: #ff8437;
+        color: #201307;
+        justify-content: center;
+        min-height: 52px;
+        flex: 1;
+        border: 0;
+        font-weight: 800;
+      }
+      .go:hover {
+        background: #ffa365;
+      }
+      footer {
+        padding-bottom: 26px;
+      }
+      dialog {
+        border: 1px solid #444;
+        color: white;
+        background: #202025;
+        border-radius: 20px;
+        padding: 26px;
+        max-width: min(90%, 480px);
+        line-height: 1.55;
+      }
+      dialog::backdrop {
+        background: #000b;
+      }
+      iframe {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #101016;
+      }
+      #back {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+      }
+      @media (max-width: 760px) {
+        aside {
+          flex-wrap: wrap;
+          padding: 16px;
+          gap: 12px;
+        }
+        .go {
+          flex-basis: 100%;
+        }
+        .row {
+          display: grid;
+          gap: 3px;
+          padding: 13px;
+        }
+        section {
+          gap: 15px;
+        }
+      }
+      @media (max-width: 550px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        img {
+          height: 125px;
+          object-fit: cover;
+        }
+        .row {
+          display: flex;
+        }
+        h1 {
+          margin: 22px 0 16px;
+        }
+        nav {
+          height: 60px;
+          font-size: 16px;
+        }
+        nav button {
+          padding: 8px;
+        }
+        aside {
+          margin: 18px 0;
+        }
+        select,
+        input {
+          padding: 6px;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="portal">
+      <header>
+        <nav>
+          <svg viewBox="0 0 11 8" aria-hidden="true">
+            <path
+              d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1h1v1h1v3h-1V5H9v2H2V5H1v2H0V4h1V3h1zm1 1v1h1V3zm4 0v1h1V3zM2 7h2v1H2zm5 0h2v1H7z"
+              fill-rule="evenodd"
+            /></svg
+          ><span>RS MET <b>ARCADE</b></span
+          ><button onclick="helpBox.showModal()">Steuerung</button>
+        </nav>
+      </header>
+      <main>
+        <h1>Spiel auswählen<em>.</em></h1>
+        <section>
+          <button class="card" data-game="demo" aria-pressed="true">
+            <img src="assets/pong-thumb.svg" alt="" /><i>SPORT</i
+            ><span class="row"
+              ><strong>Neon Pong</strong><small>7 Punkte</small></span
+            >
+          </button>
+          <button class="card" data-game="rush" aria-pressed="false">
+            <img src="assets/rush-thumb.svg" alt="" /><i>REAKTION</i
+            ><span class="row"
+              ><strong>Coin Rush Duell</strong><small>15 Münzen</small></span
+            >
+          </button>
+        </section>
+        <form id="settings">
+          <aside>
+            <label
+              >Spielmodus<select id="mode">
+                <option value="solo">Solo (Bot)</option>
+                <option value="local">Lokal (2 Spieler)</option>
+                <option value="multi">Online (Raum)</option>
+              </select></label
+            >
+            <label id="bot"
+              >Schwierigkeit<select id="level">
+                <option>Leicht</option>
+                <option selected>Mittel</option>
+                <option>Schwer</option>
+              </select></label
+            >
+            <label id="online" hidden
+              >Raumcode<input
+                id="code"
+                placeholder="Leer = neuer Raum"
+                maxlength="12"
+                pattern="[A-Za-z0-9_\-]{1,12}"
+                title="Buchstaben, Ziffern, - oder _"
+            /></label>
+            <button class="go">Spiel starten　▶</button>
+          </aside>
+        </form>
+        <footer>
+          Touch · Tastatur · Gamepad<button id="bike">
+            Highway Bike Rush ↗
+          </button>
+        </footer>
+      </main>
+    </div>
+    <dialog id="helpBox">
+      <strong>Steuerung</strong>
+      <p>
+        <b>Neon Pong</b> · Ziehe den Schläger nach oben oder unten. Lenke mit
+        W/S, Pfeiltasten oder Stick.
+      </p>
+      <p>
+        <b>Coin Rush Duell</b> · Tippe auf die Münze oder bewege deinen Ring mit
+        WASD, Pfeiltasten oder Stick zur Münze.
+      </p>
+      <p>
+        Lokal spielt links mit WASD, rechts mit Pfeiltasten. Jeder nutzt seine
+        Hälfte oder einen eigenen Controller. Pause mit P, Esc oder Start.
+      </p>
+      <p>
+        Online zuerst ohne Code starten, dann den angezeigten Code am zweiten
+        Gerät eingeben.
+      </p>
+      <button onclick="helpBox.close()">Schließen</button>
+    </dialog>
+    <script>
+      let game = "demo",
+        frame;
+      const cards = document.querySelectorAll(".card");
+      for (const card of cards)
+        card.onclick = () => {
+          game = card.dataset.game;
+          for (const c of cards)
+            c.setAttribute("aria-pressed", String(c === card));
+        };
+      function sync() {
+        bot.hidden = mode.value !== "solo";
+        online.hidden = code.disabled = mode.value !== "multi";
+      }
+      mode.onchange = sync;
+      sync();
+      function leave() {
+        frame?.remove();
+        frame = null;
+        document.querySelector("#back")?.remove();
+        portal.hidden = false;
+        document.body.style.overflow = "";
+        document.querySelector(".go").focus();
+      }
+      function launch(id) {
+        if (frame) return;
+        const params = new URLSearchParams({
+          mode: mode.value,
+          level: level.value,
+          v: Date.now(),
+        });
+        if (mode.value === "multi" && code.value)
+          params.set("room", code.value.toUpperCase());
+        frame = document.createElement("iframe");
+        frame.title =
+          id === "bike"
+            ? "Highway Bike Rush"
+            : document.querySelector("[aria-pressed=true] strong").textContent;
+        frame.allow = "gamepad; fullscreen";
+        frame.onload = () => frame?.focus();
+        frame.src = "./games/" + id + "/index.html?" + params;
+        portal.hidden = true;
+        document.body.style.overflow = "hidden";
+        document.body.append(frame);
+        if (id === "bike") {
+          const btn = document.createElement("button");
+          btn.id = "back";
+          btn.textContent = "← Portal";
+          btn.onclick = leave;
+          document.body.append(btn);
+        }
+      }
+      settings.onsubmit = (e) => {
+        e.preventDefault();
+        launch(game);
+      };
+      bike.onclick = () => launch("bike");
+      addEventListener("message", (e) => {
+        if (
+          frame &&
+          e.source === frame.contentWindow &&
+          e.origin === location.origin &&
+          e.data?.type === "EXIT_GAME"
+        )
+          leave();
+      });
+    </script>
+  </body>
+</html>
